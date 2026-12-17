@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vmware-vmrun-mcp"
+version = "1.0.0"
+description = "FastMCP server exposing the complete VMware vmrun command set"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=4.2.10,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+vmware-vmrun-mcp = "vmware_mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["vmware_mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
